@@ -1,0 +1,28 @@
+sudo tee /usr/local/bin/luz-teclado > /dev/null << 'EOF'
+#!/bin/bash
+# Uso: luz-teclado        -> desliga
+#      luz-teclado on     -> liga (brilho máximo)
+
+LED=$(ls -d /sys/class/leds/*kbd_backlight* 2>/dev/null | head -1)
+
+# Se os drivers não estiverem carregados, carrega-os
+if [ -z "$LED" ]; then
+    sudo modprobe clevo_acpi
+    sudo modprobe clevo_wmi
+    LED=$(ls -d /sys/class/leds/*kbd_backlight* 2>/dev/null | head -1)
+fi
+
+if [ -z "$LED" ]; then
+    echo "Luz do teclado não encontrada."
+    exit 1
+fi
+
+if [ "$1" = "on" ]; then
+    VAL=$(cat "$LED/max_brightness")
+else
+    VAL=0
+fi
+
+echo "$VAL" | sudo tee "$LED/brightness" > /dev/null
+EOF
+sudo chmod +x /usr/local/bin/luz-teclado

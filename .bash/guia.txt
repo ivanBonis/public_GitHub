@@ -1,0 +1,15 @@
+***file deve estar em downloads***
+
+
+mkdir -p ~/.local/bin
+mv /tmp/upd ~/.local/bin/upd
+chmod +x ~/.local/bin/upd
+sed -i '/^alias upd=/d' ~/.bashrc
+grep -q '.local/bin' ~/.bashrc || echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+source ~/.bashrc
+unalias upd 2>/dev/null; hash -r
+type upd
+
+
+
+
